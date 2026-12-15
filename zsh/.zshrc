@@ -56,6 +56,18 @@ take() {
     mkdir -p $1 && cd $1
 }
 
+# ~/Projects/<dir> <-> ~/Workflows/<dir>
+cdw() {
+    local name=${PWD##*/}
+    case "$PWD" in
+        ~/Projects/*)
+            [ -d ~/Workflows/$name ] && cd ~/Workflows/$name || cd ;;
+        ~/Workflows/*)
+            [ -d ~/Projects/$name ] && cd ~/Projects/$name || cd ;;
+        *) cd ;;
+    esac
+}
+
 user-ssh-agent() {
     export SSH_AUTH_SOCK=~/.ssh/ssh-agent.sock
     ssh-add -l 2>/dev/null >/dev/null
