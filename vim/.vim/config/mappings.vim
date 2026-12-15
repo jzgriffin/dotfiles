@@ -30,6 +30,28 @@ nnoremap <Leader>ff :Files<CR>
 nnoremap <Leader>fg :GFiles<CR>
 nnoremap <Leader>fr :History<CR>
 nnoremap <Leader>fc :Files ~/.vim<CR>
+nnoremap <Leader>fw :call <SID>ToggleProjectWorkspace()<CR>
+
+" Open the opposite of the current buffer's project/workspace:
+" ~/Projects/<dir> <-> ~/Workflows/<dir>
+function! s:ToggleProjectWorkspace() abort
+    let l:dir = empty(expand("%:p")) ? getcwd() : fnamemodify(expand("%:p"), ":p:h")
+    let l:proj = expand("~/Projects") . "/"
+    let l:wfs = expand("~/Workflows") . "/"
+    let l:target = ""
+    if strpart(l:dir, 0, len(l:proj)) ==# l:proj
+        let l:name = strpart(l:dir, len(l:proj))
+        if l:name !=# "" && l:name !~# "/" && isdirectory(l:wfs . l:name)
+            let l:target = l:wfs . l:name
+        endif
+    elseif strpart(l:dir, 0, len(l:wfs)) ==# l:wfs
+        let l:name = strpart(l:dir, len(l:wfs))
+        if l:name !=# "" && l:name !~# "/" && isdirectory(l:proj . l:name)
+            let l:target = l:proj . l:name
+        endif
+    endif
+    execute "Files " . fnameescape(l:target ==# "" ? l:dir : l:target)
+endfunction
 
 " Search mappings
 nnoremap <Leader>sg :Rg<CR>

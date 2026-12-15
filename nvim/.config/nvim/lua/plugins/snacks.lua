@@ -62,6 +62,21 @@ return {
       { "<Leader>fg", function() Snacks.picker.git_files() end, desc = "Find Git Files" },
       { "<Leader>fp", function() Snacks.picker.projects() end, desc = "Projects" },
       { "<Leader>fr", function() Snacks.picker.recent() end, desc = "Recent" },
+      { "<Leader>fw", function()
+          -- ~/Projects/<dir> <-> ~/Workflows/<dir>: the buffer's opposite
+          local file = vim.api.nvim_buf_get_name(0)
+          local dir = file ~= "" and vim.fn.fnamemodify(file, ":p:h") or vim.fn.getcwd()
+          local proj = vim.fn.expand("~/Projects") .. "/"
+          local wfs = vim.fn.expand("~/Workflows") .. "/"
+          local function opposite(base, alt)
+            local name = dir:match("^" .. vim.pesc(base) .. "([^/]+)$")
+            if name and vim.fn.isdirectory(alt .. name) == 1 then
+              return alt .. name
+            end
+          end
+          local target = opposite(proj, wfs) or opposite(wfs, proj)
+          Snacks.picker.files({ cwd = target or dir })
+        end, desc = "Find Files in Opposite Project/Workspace" },
       -- git
       { "<Leader>gb", function() Snacks.picker.git_branches() end, desc = "Git Branches" },
       { "<Leader>gl", function() Snacks.picker.git_log() end, desc = "Git Log" },
