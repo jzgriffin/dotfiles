@@ -1,3 +1,10 @@
+-- Buffer's repo root for git pickers; nil falls back to the editor cwd's repo
+-- (pickers resolve upward from vim.fn.getcwd(0) themselves).
+local function git_cwd()
+  local file = vim.api.nvim_buf_get_name(0)
+  return file ~= "" and Snacks.git.get_root(file)
+end
+
 return {
   -- https://github.com/folke/snacks.nvim
   -- Collection of small quality of life plugins for Neovim
@@ -79,12 +86,12 @@ return {
           Snacks.picker.files({ cwd = target or dir })
         end, desc = "Find Files in Opposite Project/Workspace" },
       -- git
-      { "<Leader>gb", function() Snacks.picker.git_branches() end, desc = "Git Branches" },
-      { "<Leader>gl", function() Snacks.picker.git_log() end, desc = "Git Log" },
+      { "<Leader>gb", function() Snacks.picker.git_branches({ cwd = git_cwd() }) end, desc = "Git Branches" },
+      { "<Leader>gl", function() Snacks.picker.git_log({ cwd = git_cwd() }) end, desc = "Git Log" },
       { "<Leader>gL", function() Snacks.picker.git_log_line() end, desc = "Git Log Line" },
-      { "<Leader>gs", function() Snacks.picker.git_status() end, desc = "Git Status" },
+      { "<Leader>gs", function() Snacks.picker.git_status({ cwd = git_cwd() }) end, desc = "Git Status" },
       { "<Leader>gS", function() Snacks.picker.git_stash() end, desc = "Git Stash" },
-      { "<Leader>gd", function() Snacks.picker.git_diff() end, desc = "Git Diff (Hunks)" },
+      { "<Leader>gd", function() Snacks.picker.git_diff({ cwd = git_cwd() }) end, desc = "Git Diff (Hunks)" },
       { "<Leader>gf", function() Snacks.picker.git_log_file() end, desc = "Git Log File" },
       -- gh
       { "<Leader>gi", function() Snacks.picker.gh_issue() end, desc = "GitHub Issues (open)" },
