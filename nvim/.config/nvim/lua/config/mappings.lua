@@ -5,6 +5,11 @@ vim.keymap.set("v", ".", ":normal .<CR>",
   { desc = "Repeat last change on visual selection" })
 vim.keymap.set("n", "<CR>", ":", { desc = "Enter command mode" })
 
+-- Quick config reload (nvim has no $MYVIMRC, so source init.lua directly)
+vim.keymap.set("n", "<Leader>!",
+	function() vim.cmd.source(vim.fn.stdpath("config") .. "/init.lua") end,
+	{ desc = "Reload config" })
+
 -- Tab mappings
 vim.keymap.set("", "<S-h>", "gT", { desc = "Go to the previous tab page" })
 vim.keymap.set("", "<S-l>", "gt", { desc = "Go to the next tab page" })
