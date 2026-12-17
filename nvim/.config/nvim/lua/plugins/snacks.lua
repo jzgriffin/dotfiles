@@ -53,9 +53,10 @@ return {
       { "<Leader>,",  function() Snacks.picker.buffers() end, desc = "Buffers" },
       { "<Leader>/",  function() Snacks.picker.grep() end, desc = "Grep" },
       { "<Leader>:",  function() Snacks.picker.command_history() end, desc = "Command History" },
-      { "<Leader>fn", function() Snacks.picker.notifications() end, desc = "Notification History" },
+      { "<Leader>fN", function() Snacks.picker.notifications() end, desc = "Notification History" },
       { "<Leader>e",  function() Snacks.explorer() end, desc = "File Explorer" },
       -- find
+      { "<Leader>fn", function() Snacks.picker.files({ cwd = vim.fn.expand("~/Notes") }) end, desc = "Find Notes" },
       { "<Leader>fb", function() Snacks.picker.buffers() end, desc = "Buffers" },
       { "<Leader>fc", function() Snacks.picker.files({ cwd = vim.fn.stdpath("config") }) end, desc = "Find Config File" },
       { "<Leader>ff", function() Snacks.picker.files() end, desc = "Find Files" },

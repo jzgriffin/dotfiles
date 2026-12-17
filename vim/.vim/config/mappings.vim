@@ -26,6 +26,7 @@ nnoremap <Leader>:       :History:<CR>
 
 " Find mappings
 nnoremap <Leader>fb :Buffers<CR>
+nnoremap <Leader>fn :Files ~/Notes<CR>
 nnoremap <Leader>ff :Files<CR>
 nnoremap <Leader>fg :GFiles<CR>
 nnoremap <Leader>fr :History<CR>
